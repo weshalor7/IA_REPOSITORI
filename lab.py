@@ -7,6 +7,7 @@ parser.add_argument("--temperature", type=float, default=1.0)
 parser.add_argument("--seed", type=int, default=None)
 parser.add_argument("--top_k", type=int, default=None)
 parser.add_argument("--top_p", type=float, default=None)
+parser.add_argument("--num_predict", type=int, default=None)
 
 if len(sys.argv) == 1:
     parser.print_help()
@@ -24,6 +25,8 @@ if args.top_k is not None:
     print("Top_k:", args.top_k)
 if args.top_p is not None:
     print("Top_p:", args.top_p)
+if args.num_predict is not None:
+    print("Num_predict:", args.num_predict)
 
 print("")
 
@@ -35,5 +38,8 @@ for i in range(args.vegades):
         options["top_k"] = args.top_k
     if args.top_p is not None:
         options["top_p"] = args.top_p
+    if args.num_predict is not None:
+        options["num_predict"] = args.num_predict
     r = ollama.generate(model="gemma3:4b", prompt=args.prompt, options=options)
     print(f"{i+1}. {r['response'].strip()}")
+    print(f"Tokens generats: {r.get('eval_count')}")
