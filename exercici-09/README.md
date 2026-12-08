@@ -46,24 +46,24 @@
 
 | Prompt | gemma3:1b | gemma3:4b |
 | :- | :- | :- |
-| Lletres «r» a «strawberry» (la resposta correcta és 3) | | |
-| Lletres «r» a «ferrocarril» (la resposta correcta és 4) | | |
-| Frase en català (s'entén? té errors?) | | |
-| 17 × 23 (la resposta correcta és 391) | | |
-| Ha respost en català? | | |
-| Velocitat (tokens per segon) | | |
+| Lletres «r» a «strawberry» (la resposta correcta és 3) | 2 (Incorrecte)|2 (Incorrecte) |
+| Lletres «r» a «ferrocarril» (la resposta correcta és 4) |3 (Incorrecte) | 2 (Incorrecte)|
+| Frase en català (s'entén? té errors?) | S'entén, però no fa cas| Sí, s'entén perfecte, només dona 1 frase i sense errors de català.|
+| 17 × 23 (la resposta correcta és 391) | 85 (Incorrecte, posa que 17×20 = 34)| 391 (Correcte)|
+| Ha respost en català? |No a tot Sí, totes en català. |
+| Velocitat (tokens per segon) | 60.50 – 68.99|20.92 – 23.62 |
 
 ## Preguntes
 
 1. Quines diferències de qualitat observeu entre els dos models?
 
-   **Resposta:**
+   **Resposta:Es nota moltissima diferencia. El model gran (gemma3:4b) fa cas al que li demanes, escriu molt be en catala sense errors i encerta la multiplicacio (391). En canvi, el model petit (gemma3:1b) s'inventa paraules en catala com "Potig fer", fa malament el calcul (diu que dona 85) i fins i tot se'n va a respondre en italia sense que li demanem. Tot i aixo, tots dos fallen comptant les lletres "r".**
 
 2. I de velocitat? Quin és l'equilibri entre mida, qualitat i recursos?
 
-   **Resposta:**
+   **Resposta:De velocitat el petit (1b) va gairebe tres vegades mes rapid (uns 65 tokens per segon davant dels 22 tokens per segon del 4b). L'equilibri depen del que necessitis: si tens un ordinador amb pocs recursos o vols respostes molt rapides per tasques facils fas servir el petit, pero si necessites que raoni be, faci calculs i no s'equivoqui d'idioma necessites un model mes gran encara que trigui mes.**
 
 3. Per què creieu que comptar lletres és difícil per a un LLM? (Pista: el model veu tokens, no lletres.)
 
-   **Resposta:**
+   **Resposta:Perque els models no llegeixen lletra per lletra com nosaltres, sino per trossets de paraules (tokens). Per exemple, la paraula "strawberry" o "ferrocarril" li arriben partides en dos o tres blocs de lletres i no per caracters solts, i per aixo ni el model petit ni el gran les saben comptar be i fallen.**
 
