@@ -5,6 +5,8 @@ parser.add_argument("prompt", type=str, help="text")
 parser.add_argument("--vegades", type=int, default=5)
 parser.add_argument("--temperature", type=float, default=1.0)
 parser.add_argument("--seed", type=int, default=None)
+parser.add_argument("--top_k", type=int, default=None)
+parser.add_argument("--top_p", type=float, default=None)
 
 if len(sys.argv) == 1:
     parser.print_help()
@@ -18,12 +20,20 @@ print("Temperature:", args.temperature)
 
 if args.seed is not None:
     print("Seed:", args.seed)
-    
+if args.top_k is not None:
+    print("Top_k:", args.top_k)
+if args.top_p is not None:
+    print("Top_p:", args.top_p)
+
 print("")
 
 for i in range(args.vegades):
     options = {"temperature": args.temperature}
     if args.seed is not None:
         options["seed"] = args.seed
+    if args.top_k is not None:
+        options["top_k"] = args.top_k
+    if args.top_p is not None:
+        options["top_p"] = args.top_p
     r = ollama.generate(model="gemma3:4b", prompt=args.prompt, options=options)
     print(f"{i+1}. {r['response'].strip()}")

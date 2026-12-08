@@ -35,23 +35,24 @@
 
 | Configuració | temperature | top_k | top_p | Emojis diferents (de 15) |
 | :- | :- | :- | :- | :- |
-| A (referència) | 1 | 0 | 1 | |
-| B | 1 | 2 | 1 | |
-| C | 1 | 0 | 0.3 | |
-| D | 2.5 | 0 | 1 | |
-| E | 2.5 | 64 | 0.95 | |
+| A (referència) | 1 | 0 | 1 |😊, 👍, 😂 |
+| B | 1 | 2 | 1 |😊, 😂 |
+| C | 1 | 0 | 0.3 |😊 |
+| D | 2.5 | 0 | 1 |👍, 😄, 🐶, 😊, ❤️, 😍, 👌, 😂, 🐱 |
+| E | 2.5 | 64 | 0.95 | 😂, 👍, 😊, 😄|
 
 ## Preguntes
 
 1. Ordeneu A, B i C de més a menys varietat. Per què `top_k` 2 i `top_p` 0.3 redueixen el nombre d'emojis diferents?
 
-   **Resposta:**
+   ***Resposta:De mes a menys varietat queda: A > B  > C. Amb top_k 2 baixen perque nomes deixa triar entre els 2 emojis mes probables i els altres no entren. Amb top_p 0.3 encara baixa mes perque nomes agafa fins sumar el 30% de probabilitat, i com que la cara 😊 ja te mes del 30% ella sola, sempre surt la mateixa.**
+
 
 2. Quin valor de `top_k` hauria de tenir la configuració B perquè el model es comportés com si la temperatura fos 0? Per què?
 
-   **Resposta:**
+   **Resposta: Hauria de ser top_k 1. Perque si nomes li deixes 1 opcio per triar no pot canviar i agafara sempre la mateixa, igual que quan poses la temperatura a 0.**
 
 3. Compareu les configuracions D i E. Quants emojis diferents surten a cada una? Quin és l'emoji més inesperat o amb menys sentit com a resposta, i a quina configuració ha aparegut? Per què `top_k` i `top_p` ajuden a evitar respostes sense sentit quan la temperatura és alta?
 
-   **Resposta:**
+   **Resposta:A la D han sortit 9 diferents i a la E nomes 4. Els mes raros han sigut el gos i el gat  que han sortit a la D, perque tots els altres eren cares o mans. Quan puges molt la temperatura el model agafa coses molt random que normalment no triaria. El top_k i el top_p fan de filtre per treure les opcions rares abans que trii, i aixi es queda nomes amb les respostes normals.**
 
