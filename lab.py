@@ -11,8 +11,12 @@ if len(sys.argv) == 1:
 
 args = parser.parse_args()
 
-print(f"Prompt: {args.prompt}, Vegades: {args.vegades}, Temperature: {args.temperature}")
+print("Prompt:", args.prompt)
+print("Vegades:", args.vegades)
+print("Temperature:", args.temperature)
+print("")
 
 for i in range(args.vegades):
     r = ollama.generate(model="gemma3:4b", prompt=args.prompt, options={"temperature": args.temperature})
     print(f"{i+1}. {r['response'].strip()}")
+

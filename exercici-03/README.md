@@ -4,7 +4,7 @@
 
 **Predicció (abans de començar):** amb quina temperatura creieu que el model encertarà més una multiplicació? I amb quina proposarà noms més variats?
 
-**La vostra predicció:**
+**La vostra predicció: Jo crec que amb la de 1,5 es la que encertara mes y que la de 0 donara noms mes variats**
 
 **Script:** aquest exercici no necessita cap paràmetre nou: feu servir `lab.py` tal com el teniu.
 
@@ -33,14 +33,14 @@
 
 1. Amb quina temperatura funciona millor cada tasca? Per què?
 
-   **Resposta:**
+   **Resposta: Per a la multiplicació és millor la temperatura 0, perquè és més consistent, encara que no ha encertat cap vegada. Amb 1.5 els resultats varien més. Per als noms funciona millor 1.5, perquè surten propostes més variades.**
 
 2. Quina temperatura triaríeu per a un assistent de codi? I per un generador de noms de projectes o de startups tecnològiques?
 
-   **Resposta:**
+   **Resposta: Per a un assistent de codi triaria una temperatura baixa, perquè necessito precisió. Per a un generador de noms de startups i per a idees d'eslògans triaria una temperatura alta, perquè busco varietat.**
 
 per a un generador d'idees per a un eslògan?
 3. Amb temperatura 0, el model ha donat sempre la mateixa resposta al prompt A? Era correcta? Que una resposta sigui consistent vol dir que sigui correcta? Com resoldríeu aquest problema en una aplicació real?
 
-   **Resposta:**
+   **Resposta: No del tot, la primera resposta va ser 337851 i les altres dues 337931. Cap era correcta, perquè el resultat és 337491. Que una resposta sigui consistent no vol dir que sigui correcta. En una aplicació real faria el càlcul amb codi i no deixaria que el model calculés sol.**
 
