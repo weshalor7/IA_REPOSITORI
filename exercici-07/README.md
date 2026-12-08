@@ -57,8 +57,8 @@ El **context** (`num_ctx`) és la «memòria de treball» del model: el nombre m
 
 | Mida del text | `num_ctx` 2048 | `num_ctx` 8192 |
 | :- | :- | :- |
-| 1000 tokens | | |
-| 6000 tokens | | |
+| 1000 tokens |1003 tokens — Sí  | 1003 tokens — Sí|
+| 6000 tokens | Error (no hi cap) — No| 2989 tokens — Sí|
 
 Un context més gran gasta més memòria RAM. Si l'ordinador va just, genereu un text de 3000 tokens i proveu `num_ctx` 2048 i 4096 en lloc de 8192. Atenció: Ollama no accepta contextos inferiors a 2048 tokens (si demaneu 512, el puja a 2048). Podeu comprovar el context real amb `ollama ps` en un altre terminal (columna `CONTEXT`).
 
@@ -68,17 +68,17 @@ Fixeu-vos que amb `num_ctx` 2048 el `prompt_eval_count` del text de 6000 tokens 
 
 1. Mireu la taula. Amb quines combinacions de mida del text i `num_ctx` recorda el codi el model i amb quines no? Quina relació hi ha entre la mida del text i `num_ctx`?
 
-   **Resposta:**
+   **Resposta:Recorda el codi en totes menys quan el text es de 3000 tokens i el context es de 2048, que dona error perque no hi cap. La relacio es que el text ha de tenir menys tokens que el num_ctx perque el model el pugui llegir sencer si es passa, no pot processar-lo.**
 
 2. Per què el model «omet» el principi del text quan aquest és més llarg que el context?
 
-   **Resposta:**
+   **Resposta:Perque la finestra de context te un limit maxim de tokens. En versions antigues Ollama retallava el principi del text per quedar-se nomes amb el final, i a la nostra versio directament dona error quan veu que el text es mes gran que el num_ctx i no hi cap tot.**
 
 3. Quin problema pràctic us podeu trobar si feu servir un model local per resumir documents llargs?
 
-   **Resposta:**
+   **Resposta:Que si li passem un PDF o un treball molt llarg que passa del limit del context, el model ens donara error o tallara totes les primeres pagines sense avisar i fara un resum nomes de les ultimes pagines, deixant-se tota la part del principi.**
 
 4. Si amb 2048 el model ha respost una cosa inventada o ha negat que hi hagi cap codi: per què és perillós que ho digui amb seguretat, en lloc de dir que no ho sap?
 
-   **Resposta:**
+   **Resposta:Perque si tu no saps que s ha tallat el text i el model et diu tot convençut que no hi ha cap codi o se n inventa un altre, et fies de la seva resposta i dones per bona una dada que es mentida.**
 
