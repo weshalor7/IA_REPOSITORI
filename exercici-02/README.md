@@ -76,8 +76,24 @@
 
 6. Compareu els resultats amb les taules de l'exercici 1. Amb temperatura 0, les repeticions haurien de donar la mateixa resposta. Atenció: la **primera** resposta pot ser diferent de les altres, perquè Ollama processa el prompt de manera lleugerament diferent la primera vegada. No és un error vostre: repetiu la sèrie i compareu les respostes següents.
 
-## El vostre prompt final
+## El vostre prompt final 
+Escriu un script de Python senzill anomenat lab.py.
 
+Ordre obligatori dins del codi:
+1. Importa argparse, sys i ollama.
+2. Crea un sol parser amb argparse.ArgumentParser().
+3. Afegeix l'argument prompt (text, obligatori).
+4. Afegeix --vegades (type=int, default=5).
+5. Afegeix --temperature (type=float, default=1.0).
+6. Després dels tres add_argument i ABANS de parse_args: si len(sys.argv) == 1, fes parser.print_help() i sys.exit(0).
+7. args = parser.parse_args()
+8. Imprimeix Prompt, vegades i temperature, i una línia en blanc.
+9. Amb un for, repeteix args.vegades vegades: r = ollama.generate(model="gemma3:4b", prompt=args.prompt, options={"temperature": args.temperature})
+10. Imprimeix el número i r["response"].strip()
+
+No facis servir funcions ni try. Respon només amb el codi complet, sense explicacions.
+
+Després: Canvia només els print de les opcions: Prompt, vegades i temperature han d'anar cada un en una línia, i després una línia en blanc. Respon només amb el codi complet.
 _Enganxeu aquí el prompt que heu donat al model per generar `lab.py`._
 
 Deseu l'script `lab.py` a l'arrel del repositori (no en aquesta carpeta).
@@ -86,9 +102,9 @@ Deseu l'script `lab.py` a l'arrel del repositori (no en aquesta carpeta).
 
 1. Quants intents us han calgut? Quins errors ha comès el model (nom del model, paràmetres, lectura dels arguments...) i com els heu resolt?
 
-   **Resposta:**
+   **Resposta:M'han calgut uns 8 intents. El model imprimia tot l'objecte de la resposta, posava el nom del model dins d'options i l'ajuda no mostrava les opcions. També es va inventar un altre script, em va donar explicacions en lloc de codi i va posar la comprovació de l'ajuda després de parse_args(). Ho vaig resoldre començant de nou amb un prompt més detallat, amb l'ordre exacte del codi.**
 
 2. Heu llegit el codi abans d'executar-lo? Per què és important entendre el que s'executa a l'ordinador, encara que l'hagi escrit un model?
 
-   **Resposta:**
+   **Resposta:Vaig revisar el codi amb l'ajuda d'un assistent d'IA i provant-lo al terminal. És important entendre'l perquè un model pot donar codi que sembla correcte però té errors, o que fa coses que no has demanat.**
 
